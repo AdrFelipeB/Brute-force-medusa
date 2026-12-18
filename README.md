@@ -211,7 +211,15 @@ brute-force-medusa/
 
 O laboratório confirmou, na prática, como um serviço protegido só por uma senha fraca cai em segundos a um ataque de dicionário simples: com 4 usuários e 4 senhas (16 combinações), o Medusa encontrou a credencial válida quase imediatamente. A defesa mais eficaz não é um único controle, mas a combinação de senha forte, limitação de tentativas e monitoramento ativo dos logs.
 
-Vale registrar também uma reflexão sobre o próprio processo de aprendizagem: nas aulas deste tópico específico, senti que a professora parecia apenas seguir um roteiro pronto, sem domínio real das ferramentas usadas nem explicar de fato como tudo funciona por trás — diferente de professores anteriores da trilha, que demonstravam dominar as ferramentas, explicar o raciocínio por trás de cada comando e documentar bem o que estavam ensinando. Isso tornou essa etapa mais difícil de acompanhar e exigiu bem mais pesquisa e tentativa-e-erro por conta própria para entender os detalhes (como a diferença entre `ifconfig` e `ipconfig`, ou a causa de um boot travado por configuração de CPU da VM) do que nos módulos anteriores.
+Este repositório cobre apenas o cenário de **FTP**, concluído com sucesso de ponta a ponta (reconhecimento → ataque → validação do acesso). Os cenários de DVWA e SMB não foram adiante, pelo motivo abaixo.
+
+### Por que o laboratório parou no FTP
+
+Ao tentar o cenário do DVWA seguindo o código passado em aula, o comando usado pela professora (módulo `-M http` do Medusa, com parâmetros `-m PAGE`/`-m FORM`/`-m FAIL`) **não existe nessa forma** — `http` é o módulo de autenticação HTTP Basic/Digest, não de formulário web, e nenhuma daquelas três diretivas é reconhecida por ele. Na prática, o Medusa nunca chegou a enviar o formulário de login de verdade: como o DVWA responde `200 OK` para qualquer requisição à página, o módulo `http` interpretou **toda** combinação de usuário/senha como sucesso — inclusive combinações claramente erradas. Ou seja, o código "encontrava" login e senha para todas as tentativas, mas nenhuma delas de fato funcionava ao testar o acesso manualmente — era um falso positivo, não um ataque real.
+
+O módulo correto seria o `web-form`, com as diretivas `FORM`, `FORM-DATA` e `DENY-SIGNAL`, além da necessidade de capturar o cookie de sessão (`PHPSESSID`) e o token CSRF (`user_token`) do DVWA antes de cada tentativa — nenhum desses detalhes foi explicado em aula.
+
+Diante disso, e sem sentir que o acompanhamento da professora estava realmente agregando entendimento sobre a ferramenta (ao contrário dos módulos anteriores da trilha, conduzidos por professores que dominavam as ferramentas e explicavam o raciocínio por trás de cada comando), optei por não seguir para a etapa de SMB e fechar a entrega com o que foi de fato validado e compreendido: o ataque de força bruta em FTP, documentado de ponta a ponta neste repositório.
 
 ---
 
