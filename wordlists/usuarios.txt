@@ -1,12 +1,4 @@
-msfadmin
 user
+msfadmin
 admin
 root
-service
-postgres
-klog
-ftp
-www-data
-guest
-test
-sys

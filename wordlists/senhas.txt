@@ -1,12 +1,4 @@
 123456
 password
-admin
-msfadmin
-toor
-root
-12345678
 qwerty
-letmein
-senha123
-service
-batman
+msfadmin
