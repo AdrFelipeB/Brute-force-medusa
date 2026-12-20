@@ -1,6 +1,6 @@
 # Recomendações de Mitigação
 
-Com base no ataque de força bruta em FTP testado neste laboratório (o Metasploitable2 é vulnerável de propósito — aqui vale como checklist de "o que NÃO fazer" em produção).
+Com base no ataque de força bruta em FTP testado neste laboratório (o Metasploitable2 é vulnerável de propósito, então aqui vale como checklist de "o que NÃO fazer" em produção).
 
 ## FTP (vsftpd)
 
@@ -12,6 +12,6 @@ Com base no ataque de força bruta em FTP testado neste laboratório (o Metasplo
 
 ## Recomendações gerais
 
-1. **Nunca usar credenciais padrão** (ex: `msfadmin:msfadmin`) em qualquer ambiente real — foi exatamente essa credencial fraca que o Medusa encontrou em segundos neste laboratório.
+1. **Nunca usar credenciais padrão** (ex: `msfadmin:msfadmin`) em qualquer ambiente real. Foi exatamente essa credencial fraca que o Medusa encontrou em segundos neste laboratório.
 2. **Monitoramento centralizado** (SIEM) para correlacionar tentativas de login e detectar varreduras/ataques em andamento.
 3. **Testes de segurança recorrentes** (pentest interno, como este laboratório) para validar que as mitigações realmente funcionam.
